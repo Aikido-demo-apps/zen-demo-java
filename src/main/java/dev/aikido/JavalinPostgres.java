@@ -113,6 +113,16 @@ public class JavalinPostgres {
             }
         });
 
+        app.post("/api/create-form", ctx -> {
+            String name = ctx.formParam("name");
+            if (name == null || name.isBlank()) {
+                ctx.status(400).result("Missing or empty 'name' field");
+                return;
+            }
+            DatabaseHelper.insertPet(name);
+            ctx.result("Success!");
+        });
+
         app.post("/api/execute", ctx -> {
             String userCommand = ctx.bodyAsClass(CommandRequest.class).userCommand;
             ResponseResult result = executeShellCommand(userCommand);

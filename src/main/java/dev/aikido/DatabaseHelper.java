@@ -92,6 +92,14 @@ public class DatabaseHelper {
         }
         return new Pet(0, "Unknown", "Unknown");
     }
+    public static void insertPet(String name) throws SQLException {
+        try (Connection conn = createDataSource().getConnection();
+             PreparedStatement stmt = conn.prepareStatement("INSERT INTO pets (pet_name, owner) VALUES (?, 'Aikido Security')")) {
+            stmt.setString(1, name);
+            stmt.executeUpdate();
+        }
+    }
+
     public static Integer createPetByName(String pet_name) {
         String sql = "INSERT INTO pets (pet_name, owner) VALUES ('" + pet_name  + "', 'Aikido Security')";
         DataSource db = createDataSource();
