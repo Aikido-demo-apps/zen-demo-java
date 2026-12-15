@@ -8,6 +8,7 @@ primary_region = 'ams'
 
 [env]
   AIKIDO_FEATURE_SSE = "true"
+  AIKIDO_CLIENT_IP_HEADER = "Fly-Client-IP"
 
 [metrics]
   port = 9400
